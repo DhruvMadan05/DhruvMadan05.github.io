@@ -42,16 +42,45 @@ function renderSocialIcons(site) {
     html`<a ${linkAttrs(link.url)} aria-label="${link.label}">${icon(link.icon)}</a>`));
 }
 
+const initials = name =>
+  name.split(/\s+/).map(word => word[0]).join("").slice(0, 2).toUpperCase();
+
 /* Shows the headshot, or initials when no photo is set. */
 function renderPortrait(site) {
-  const initials = site.name.split(/\s+/).map(word => word[0]).join("").slice(0, 2).toUpperCase();
   render("[data-site-photo]", site.photo
     ? image({ src: site.photo, alt: `Photo of ${site.name}`, sizes: "220px", priority: true })
-    : html`<span aria-hidden="true">${initials}</span>`);
+    : html`<span aria-hidden="true">${initials(site.name)}</span>`);
+}
+
+/* Tab title, search description, and an initials favicon. */
+function renderHead(site) {
+  document.title = document.title.replace("Portfolio", site.name);
+
+  const favicon = html`
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+      <rect width="64" height="64" rx="14" fill="#0f6e56"/>
+      <text x="32" y="42" text-anchor="middle" font-family="sans-serif" font-size="28"
+        font-weight="600" fill="#fff">${initials(site.name)}</text>
+    </svg>`;
+  document.head.insertAdjacentHTML("beforeend", html`
+    <meta name="description" content="${site.intro}">
+    <link rel="icon" href="data:image/svg+xml,${encodeURIComponent(String(favicon).trim())}">`);
+}
+
+/* Lets supporting browsers fetch a page when its link is hovered,
+   so it opens almost instantly. Others ignore this. */
+function prefetchLinks() {
+  const script = document.createElement("script");
+  script.type = "speculationrules";
+  script.textContent = JSON.stringify({
+    prefetch: [{ where: { href_matches: "/*/" }, eagerness: "moderate" }],
+  });
+  document.head.append(script);
 }
 
 export function renderLayout(site) {
-  document.title = document.title.replace("Portfolio", site.name);
+  renderHead(site);
+  prefetchLinks();
   renderHeader(site);
   renderFooter(site);
   renderSocialIcons(site);
