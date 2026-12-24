@@ -7,7 +7,7 @@
   --surface: #ffffff;
   --ink: #2c2c2a;
   --muted: #5f5e5a;
-  --faint: #888780;
+  --faint: #72716a;
   --line: #e5e3dc;
   --accent: #0f6e56;
   --accent-bright: #1d9e75;
@@ -65,7 +65,7 @@ a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 :focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; border-radius: 4px; }
 
-.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: var(--maxw); margin-inline: auto; padding-inline: 24px; }
 
 /* A single icon, tinted with the surrounding text color. See icon() in js/html.js. */
 .icon {
@@ -83,11 +83,11 @@ a:hover { text-decoration: underline; }
 }
 .nav {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 18px 0; gap: 16px; flex-wrap: wrap;
+  padding-block: 18px; gap: 8px 16px; flex-wrap: wrap;
 }
 .nav-name { font-family: var(--font-display); font-weight: 600; font-size: 17px; color: var(--ink); }
 .nav-name:hover { text-decoration: none; }
-.nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
+.nav-links { display: flex; gap: 4px 16px; flex-wrap: wrap; }
 .nav-links a { font-size: 13.5px; color: var(--muted); }
 .nav-links a:hover { color: var(--ink); text-decoration: none; }
 .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 600; position: relative; }
@@ -95,9 +95,14 @@ a:hover { text-decoration: underline; }
   content: ""; position: absolute; left: 0; right: 0; bottom: -20px;
   height: 2px; background: var(--accent-bright);
 }
+@media (max-width: 640px) {
+  main { padding-block: 36px 56px; }
+  .nav { padding-block: 12px; }
+  .nav-links a[aria-current="page"]::after { bottom: 0; } /* the menu wraps onto two rows */
+}
 
 /* ---------- Page scaffolding ---------- */
-main { padding: 56px 0 72px; }
+main { padding-block: 56px 72px; }
 .eyebrow {
   font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;
   color: var(--accent); font-weight: 600; margin-bottom: 10px;
@@ -251,7 +256,7 @@ h2 {
   grid-template-columns: 1fr 220px;
   gap: 48px;
   align-items: center;
-  padding: 64px 0 48px;
+  padding-block: 8px 0;
 }
 .hero-photo-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .hero-photo { width: 220px; height: 220px; font-size: 56px; }
@@ -264,7 +269,7 @@ h2 {
 }
 .hero-social a:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
 @media (max-width: 640px) {
-  .hero { grid-template-columns: 1fr; padding: 40px 0 32px; }
+  .hero { grid-template-columns: 1fr; padding-block: 0; }
   .hero-photo { width: 120px; height: 120px; font-size: 36px; }
 }
 
@@ -277,9 +282,34 @@ h2 {
 /* ---------- Photography ---------- */
 .photo-masonry { display: flex; gap: 12px; align-items: flex-start; }
 .photo-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.photo-col img { width: 100%; height: auto; display: block; border-radius: 8px; }
-@media (max-width: 600px) { .photo-masonry { flex-wrap: wrap; } .photo-col { flex: 1 1 45%; } }
-@media (max-width: 380px) { .photo-col { flex: 1 1 100%; } }
+.photo {
+  display: block; width: 100%; padding: 0; border: none; border-radius: 8px;
+  overflow: hidden; background: var(--line); cursor: zoom-in;
+}
+.photo img { display: block; width: 100%; height: auto; transition: transform 0.3s ease; }
+.photo:hover img { transform: scale(1.03); }
+
+/* Full-screen photo viewer */
+.photo-viewer {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  border: none; background: rgba(20, 20, 19, 0.94); color: #fff;
+}
+.photo-viewer::backdrop { background: none; }
+.photo-viewer figure {
+  height: 100%; padding: 56px 16px 20px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+}
+.photo-viewer img { min-height: 0; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
+.photo-viewer figcaption { font-size: 14px; }
+.viewer-btn {
+  position: absolute; width: 44px; height: 44px; border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 20px; line-height: 1;
+  background: rgba(0, 0, 0, 0.5); color: #fff; cursor: pointer;
+}
+.viewer-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.viewer-prev { left: 12px; top: calc(50% - 22px); }
+.viewer-next { right: 12px; top: calc(50% - 22px); }
+.viewer-close { right: 12px; top: 8px; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
