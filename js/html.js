@@ -32,8 +32,11 @@ export function render(selector, content) {
 
 /* ---------- Small pieces shared by several sections ---------- */
 
-/* name: any icon from https://tabler.io/icons */
-export const icon = name => html`<i class="ti ti-${name}" aria-hidden="true"></i>`;
+const ICONS_URL = "https://cdn.jsdelivr.net/npm/@tabler/icons@3.30.0/icons/outline";
+
+/* name: any icon from https://tabler.io/icons. Only the icons in use are downloaded. */
+export const icon = name =>
+  html`<span class="icon" style="--icon: url('${ICONS_URL}/${name}.svg')" aria-hidden="true"></span>`;
 
 export const tagRow = (tags = []) =>
   html`<div class="tag-row">${tags.map(tag => html`<span class="tag">${tag}</span>`)}</div>`;
