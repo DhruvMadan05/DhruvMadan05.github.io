@@ -248,7 +248,7 @@ h2 {
 /* ---------- Photography ---------- */
 .photo-masonry { display: flex; gap: 12px; align-items: flex-start; }
 .photo-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.photo-col img { width: 100%; display: block; border-radius: 8px; }
+.photo-col img { width: 100%; height: auto; display: block; border-radius: 8px; }
 @media (max-width: 600px) { .photo-masonry { flex-wrap: wrap; } .photo-col { flex: 1 1 45%; } }
 @media (max-width: 380px) { .photo-col { flex: 1 1 100%; } }
 

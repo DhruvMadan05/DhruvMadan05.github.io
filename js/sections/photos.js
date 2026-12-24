@@ -1,13 +1,14 @@
 /* The Photography page gallery. */
 
 import { html, render } from "../html.js";
+import { image } from "../image.js";
 
 const COLUMNS = 3;
 
 const sortByOrder = photos =>
   [...photos].sort((a, b) => (a.order ?? Number.MAX_VALUE) - (b.order ?? Number.MAX_VALUE));
 
-const photoImage = ({ src, alt }) => html`<img src="${src}" alt="${alt}" loading="lazy">`;
+const photoImage = ({ src, alt }) => image({ src, alt, sizes: "(max-width: 600px) 50vw, 290px" });
 
 /* Deals photos out to columns left to right, so `order` reads across the page. */
 export function renderPhotos(selector, photos) {
