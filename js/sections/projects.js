@@ -1,6 +1,7 @@
 /* Project cards, and the dialog that opens when one is clicked. */
 
 import { $, html, icon, linkAttrs, render, tagRow } from "../html.js";
+import { image } from "../image.js";
 
 const projectCard = (project, index) => html`
   <button class="project-card" data-project="${index}" aria-haspopup="dialog">
@@ -24,7 +25,7 @@ const projectDetail = ({ title, subtitle, year, tags, description, highlights = 
     <ul class="dialog-highlights">${highlights.map(item => html`<li>${item}</li>`)}</ul>`}
   ${images.length > 0 && html`
     <div class="dialog-gallery">
-      ${images.map(src => html`<img src="${src}" alt="${title} screenshot" loading="lazy">`)}
+      ${images.map(src => image({ src, alt: `${title} screenshot`, sizes: "(max-width: 480px) 100vw, 320px" }))}
     </div>`}
   ${links.length > 0 && html`
     <div class="btn-row">

@@ -2,6 +2,7 @@
    data-site-* placeholders used in the HTML files. */
 
 import { html, icon, linkAttrs, render } from "../html.js";
+import { image } from "../image.js";
 
 function currentPath() {
   const path = location.pathname.replace(/index\.html$/, "");
@@ -45,7 +46,7 @@ function renderSocialIcons(site) {
 function renderPortrait(site) {
   const initials = site.name.split(/\s+/).map(word => word[0]).join("").slice(0, 2).toUpperCase();
   render("[data-site-photo]", site.photo
-    ? html`<img src="${site.photo}" alt="Photo of ${site.name}">`
+    ? image({ src: site.photo, alt: `Photo of ${site.name}`, sizes: "220px", priority: true })
     : html`<span aria-hidden="true">${initials}</span>`);
 }
 
