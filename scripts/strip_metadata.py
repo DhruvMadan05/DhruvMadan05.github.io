@@ -4,7 +4,7 @@
 Usage:
     python3 scripts/strip_metadata.py [directory ...]
 
-If no directory is given, defaults to ./Photography
+If no directory is given, defaults to ./images/photos
 Rewrites each .jpg/.jpeg/.png in place, keeping only pixel data.
 """
 import sys
@@ -26,7 +26,7 @@ def strip_file(path: Path) -> None:
 
 
 def main() -> None:
-    dirs = [Path(d) for d in sys.argv[1:]] or [Path("Photography")]
+    dirs = [Path(d) for d in sys.argv[1:]] or [Path("images/photos")]
     changed = 0
     for d in dirs:
         if not d.is_dir():
