@@ -12,6 +12,8 @@
    startMonth   month name (optional), e.g. "May"
    endMonth     month name (optional), e.g. "Aug"
    description  one or two sentences (optional)
+   details      list of bullet points (optional). Adds a "Details" toggle
+                that opens them when the entry is clicked
    ============================================================ */
 
 export const TIMELINE = [
@@ -32,6 +34,10 @@ export const TIMELINE = [
     startMonth: "Jan",
     endMonth: "Present",
     description: "",
+    details: [
+      "Guided 50+ students in programming microcontrollers, developing electronic circuits, and debugging hardware/software integration while fostering a collaborative learning environment.",
+      "Developed technical documentation and troubleshooting guides for lab equipment used by 300+ students, enhancing accessibility and streamlining lab workflows.",
+    ],
   },
   {
     type: "work",
@@ -42,26 +48,41 @@ export const TIMELINE = [
     startMonth: "Feb",
     endMonth: "Jun",
     description: "",
+    details: [
+      "Maintained fleet operational efficiency through rigorous troubleshooting and repairs. Increased fleet uptime by 50%.",
+      "Enhanced fleet performance by monitoring systems, conducting rigorous testing, and performing preventive maintenance, maintaining fleet health above 90%.",
+    ],
   },
   {
     type: "work",
-    title: "Systems Integration Intern",
+    title: "System Integration Intern",
     org: "Johnson & Johnson MedTech",
     start: 2026,
-    startMonth: "June",
+    startMonth: "May",
     end: 2026,
     endMonth: "Aug",
     description: "",
+    details: [
+      "Built a full-stack calibration and characterization system (custom hardware, firmware, software) for a new sensor platform, reducing integration risk ahead of production.",
+      "Adapted a physics- and ML-based sensing algorithm to new hardware by developing custom signal filtering and preprocessing pipelines, validated through simulation and testing tools.",
+      "Delivered reusable automation and testing infrastructure across two engineering workstreams, accelerating iteration and de-risking integration for future development.",
+    ],
   },
   {
     type: "work",
-    title: "Software Engineer",
+    title: "Software Engineering Intern",
     org: "Brooks Automation",
     start: 2025,
     end: 2026,
     startMonth: "May",
-    endMonth: "Feb",
+    endMonth: "Mar",
     description: "",
+    details: [
+      "Architected a PostgreSQL database to centralize experiment data, reducing data retrieval time by ~40% and eliminating 100+ fragmented local log files used previously.",
+      "Built data-pipeline tools for uploading, parsing, and auto-generating performance reports, cutting manual analysis time by 60–70% and enabling same-day insights on robot experiments.",
+      "Deployed backend services to AWS (EC2 & RDS), improving system uptime, scalability, & accessibility for engineers.",
+      "Engineered an integrated hardware–software interface for safety light curtains, ensured seamless robot integration, and improved operator safety by ensuring 100% fail-safe detection during robot operation.",
+    ],
   },
   {
     type: "work",
@@ -72,6 +93,12 @@ export const TIMELINE = [
     startMonth: "May",
     endMonth: "Aug",
     description: "",
+    details: [
+      "Developed software to analyze 100+ data sets and suggest improvements to reduce manufacturing defects.",
+      "Implemented hardware solutions to reduce molding damage, saving ~$150,000 annually due to a 90% reduction in damages.",
+      "Automated pre-testing procedures with a validated mechanical system, increasing consistency and efficiency. Reduced pre-testing procedure times by 70%.",
+      "Researched automated vision inspection systems to cut inspection times by 90%.",
+    ],
   },
   {
     type: "education",

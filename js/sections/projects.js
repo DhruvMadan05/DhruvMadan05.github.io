@@ -1,6 +1,6 @@
 /* Project cards, and the dialog that opens when one is clicked. */
 
-import { $, html, icon, linkAttrs, render, tagRow } from "../html.js";
+import { $, html, icon, render, tagRow } from "../html.js";
 import { image } from "../image.js";
 
 const projectCard = (project, index) => html`
@@ -66,7 +66,7 @@ const projectDetail = ({ title, subtitle, year, tags, description, sections = []
     </div>`}
   ${links.length > 0 && html`
     <div class="btn-row">
-      ${links.map(({ url, label }) => html`<a class="btn btn-ghost" ${linkAttrs(url)}>${label} ↗</a>`)}
+      ${links.map(({ url, label }) => html`<a class="btn btn-ghost" href="${url}" target="_blank" rel="noopener">${label} ↗</a>`)}
     </div>`}`;
 
 /* Draws a grid of cards into `selector`. `limit` shows only the first few. */

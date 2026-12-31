@@ -8,7 +8,7 @@ export const ABOUT = [
   "and software development. Currently based in the Greater Boston Area.",
 
   "I have experience working in various roles in robotics or robotics adjacent sectors, including as a " +
-  "Systems Integration Intern at Johnson & Johnson MedTech. I will be joining Johnson & Johnson MedTech " +
+  "System Integration Intern at Johnson & Johnson MedTech. I will be joining Johnson & Johnson MedTech " +
   "full time as a Robotics Integration Engineer.",
 ];
 
