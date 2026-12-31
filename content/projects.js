@@ -14,7 +14,7 @@
                 e.g. "/images/projects/robot.jpg"
    description  paragraph shown when the card is opened
    highlights   bullet points (optional)
-   links        buttons (optional)
+   links        buttons (optional). Put report PDFs in images/reports/
    images       paths to photos (optional), e.g. "/images/projects/robot.jpg"
 
    sections     longer write-up (optional), shown instead of a description,
@@ -439,6 +439,7 @@ export const PROJECTS = [
       },
     ],
     links: [
+      { label: "Read the report", url: "/images/reports/turtlebot-maze-mapping.pdf" },
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/TurtleBot_SLAM" },
     ],
   },
