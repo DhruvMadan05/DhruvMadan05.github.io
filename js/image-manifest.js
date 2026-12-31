@@ -121,6 +121,34 @@ export const OPTIMIZED_IMAGES = {
       1920
     ]
   },
+  "/images/projects/forcep-arm-placement.png": {
+    "width": 562,
+    "height": 450,
+    "base": "/images/optimized/projects/forcep-arm-placement-png-3369168c",
+    "widths": [
+      480,
+      562
+    ]
+  },
+  "/images/projects/forcep-handoff.png": {
+    "width": 562,
+    "height": 450,
+    "base": "/images/optimized/projects/forcep-handoff-png-6bfc2a60",
+    "widths": [
+      480,
+      562
+    ]
+  },
+  "/images/projects/forcep-threading.png": {
+    "width": 1000,
+    "height": 440,
+    "base": "/images/optimized/projects/forcep-threading-png-200c2b19",
+    "widths": [
+      480,
+      960,
+      1000
+    ]
+  },
   "/images/square_headshot.jpg": {
     "width": 3152,
     "height": 3152,
