@@ -1,56 +1,73 @@
-# Your portfolio website
+# Portfolio website
 
-A clean, minimal, five-page portfolio. Everything you'll ever need to edit
-lives in **one file: `js/data.js`**.
+A clean, fast, static portfolio. Everything personal lives in **`content/`** and
+**`images/`**. There is no build step: edit a file, push, done.
 
-## Quick start
+## Make it yours
 
-Open `index.html` in any browser. That's it — no build step, no install.
-(For the cleanest experience, serve it locally: `python3 -m http.server`
-inside this folder, then visit http://localhost:8000.)
+1. Copy this repo (fork it, or "Use this template"). Name it
+   `your-username.github.io` so it is served from the root of a domain.
+2. **Delete `CNAME`**, or replace its contents with your own domain.
+3. Edit the files in `content/`:
 
-## Adding a new project
+   | File | What it controls |
+   | --- | --- |
+   | `site.js` | Name, tagline, email, social links, headshot, resume, menu |
+   | `about.js` | About page text, and skills for the Resume page |
+   | `projects.js` | Project cards (the first 3 are featured on Home) |
+   | `timeline.js` | Jobs and education, sorted for you |
+   | `photos.js` | Photography gallery |
 
-1. Open `js/data.js`
-2. Find the `PROJECTS` list
-3. Copy any existing block from `{` to `},` and paste it where you want
-   the card to appear
-4. Fill in your title, subtitle, tags, description, highlights, and links
-5. Drop any photos into the `images/` folder and list their filenames in
-   the `images` field, e.g. `images: ["myapp-1.jpg", "myapp-2.png"]`
+   Each file starts with a short explanation of its fields.
+4. Replace the files in `images/` with your own headshot, resume PDF and
+   photos, and update their paths in `content/`.
+5. Optimize your photos (see below).
+6. Push, then turn on **Settings → Pages → Deploy from a branch → main**.
 
-The card, its expandable detail view, and the home-page "Featured projects"
-section (first 3 in the list) all update automatically.
+## Preview on your computer
 
-Card colors: set `accent` to `"teal"`, `"purple"`, `"coral"`, `"blue"`, or
-`"amber"`. Card icons: set `icon` to any name from https://tabler.io/icons
-(e.g. `"rocket"`, `"camera"`, `"code"`).
+```sh
+python3 -m http.server
+```
 
-## Adding work experience or education
+Then visit http://localhost:8000. Opening `index.html` by double-clicking won't
+work, because browsers block JavaScript modules on `file://` pages.
 
-1. Open `js/data.js`
-2. Find the `TIMELINE` list
-3. Copy a block, set `type` to `"work"` or `"education"`, fill in the rest
+## Optimize photos
 
-Entries are sorted newest-first automatically. Work entries also appear on
-the Resume page — you only ever add a job once.
+After adding or replacing a `.jpg` or `.png`, run:
 
-## Other things to personalize
+```sh
+pip install Pillow                   # first time only
+python3 scripts/strip_metadata.py    # removes GPS location etc. from images/photos (rewrites the files)
+python3 scripts/optimize_images.py   # makes small, fast-loading copies
+```
 
-- **Your name, tagline, intro, email, social links** — the `SITE` object at
-  the top of `js/data.js`
-- **Skills on the resume page** — the `SKILLS` list in `js/data.js`
-- **About page text and photo** — edit `about.html` directly (the comments
-  in the file show where); put your photo in `images/`
-- **Downloadable resume** — drop your PDF into this folder named
-  `resume.pdf` (or change `resumeFile` in `js/data.js`)
-- **Colors and fonts** — the variables at the top of `css/style.css`
+Run the strip script once per batch of new photos, since each run re-saves the
+JPEGs. If you skip `optimize_images.py`, new photos still work but load slowly.
 
-## Publishing for free
+## Common changes
 
-- **GitHub Pages**: push this folder to a repo, then Settings → Pages →
-  deploy from the main branch
-- **Netlify / Vercel / Cloudflare Pages**: drag-and-drop this folder into
-  their dashboard
+- **Colors and fonts:** the variables at the top of `css/style.css`
+- **Hide a page:** delete its line from `nav` in `content/site.js`. For
+  Projects and Timeline, also remove their section and links from `index.html`.
+- **Page headings:** in each page's `index.html`, e.g. `photography/index.html`
+- **Icons:** use any name from https://tabler.io/icons
 
-No server or database needed — it's a fully static site.
+## How it's organized
+
+```
+content/        your information (start here)
+images/         your headshot, resume, project images and photos
+  optimized/    generated copies, don't edit
+css/style.css   all styling, theme variables at the top
+js/
+  main.js       connects content/ to the pages
+  sections/     one file per part of the site
+  html.js       small helpers for building HTML safely
+  image.js      picks the right image size for each screen
+fonts/          self-hosted fonts (SIL Open Font License)
+scripts/        photo tools
+*/index.html    one folder per page, which gives clean URLs like /about/
+*.html          redirects from old URLs such as /about.html
+```

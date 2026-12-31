@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home — Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Schibsted+Grotesk:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.30.0/dist/tabler-icons.min.css">
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/main.js" blocking="render"></script>
 </head>
 <body>
   <header id="site-header" class="site-header"></header>
@@ -21,12 +21,11 @@
         <p class="lede" data-site-intro></p>
         <div class="btn-row">
           <a class="btn btn-primary" href="/projects/">View projects</a>
-          <a class="btn btn-ghost" data-resume-link href="resume.pdf" download>Download resume</a>
+          <a class="btn btn-ghost" data-resume-link href="/resume/" download>Download resume</a>
         </div>
       </div>
       <div class="hero-photo-col">
-        <!-- Set photo: "images/me.jpg" in data.js to use a real photo -->
-        <div class="hero-photo hero-photo-placeholder" data-site-photo data-initials aria-hidden="true"></div>
+        <div class="portrait hero-photo" data-site-photo></div>
         <div class="hero-social" data-site-social></div>
       </div>
     </section>
@@ -51,8 +50,5 @@
   <dialog id="project-dialog" class="project-dialog"><div class="dialog-inner"></div></dialog>
 
   <footer id="site-footer" class="site-footer"></footer>
-
-  <script src="/js/data.js"></script>
-  <script src="/js/main.js"></script>
 </body>
 </html>
