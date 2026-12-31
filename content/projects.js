@@ -111,7 +111,6 @@ export const PROJECTS = [
     ],
     links: [
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Fine-Forcep-Manipulation" },
-      { label: "Watch a full run (8x speed)", url: "https://github.com/DhruvMadan05/Fine-Forcep-Manipulation/blob/e36ba95eb5017a601a8b0d06dab881b8a3dbd507/results/videos/full_threading_run_8x.mp4" },
     ],
   },
 ];
