@@ -118,6 +118,86 @@ export const PROJECTS = [
     ],
   },
   {
+    title: "Surgical Instrument Segmentation",
+    subtitle: "A neural network that finds robotic surgical instruments in endoscope video.",
+    year: "2026",
+    tags: ["Python", "PyTorch", "U-Net", "Computer vision", "Medical imaging"],
+    accent: "purple",
+    icon: "scan",
+    cover: "/images/projects/segmentation-cover.png",
+    sections: [
+      {
+        heading: "Intro",
+        text: "A surgical robot estimates where its tools are from its joints, and cable stretch and friction make that estimate drift. The camera could help correct it, but first software has to know which pixels are instruments. I trained a neural network to mark them in da Vinci video of pig surgeries from the EndoVis 2017 challenge, then compared it with a classical method and the 10 teams that entered. This was my individual project for RBE 544 at WPI.",
+        images: [{ src: "/images/projects/segmentation-cover.png", caption: "Instruments the network found, in teal, in a video it never saw in training. The background is blurred and darkened." }],
+      },
+      {
+        heading: "Methods",
+        bullets: [
+          "Data: 1,800 training frames from eight videos, and 1,200 test frames that include two videos kept out of training",
+          "Baseline: Otsu thresholding, which separates gray metal from colorful tissue without any learning",
+          "Model: a U-Net with a ResNet34 encoder pretrained on ImageNet, trained for 25 epochs with a Dice loss because instruments fill only a small part of most frames",
+          "Scoring: intersection over union (IoU), the overlap between the predicted and true instrument areas, where 1 is a perfect match",
+        ],
+      },
+      {
+        heading: "Results",
+        stats: [
+          { value: "0.905", label: "average IoU on all 1,200 test frames" },
+          { value: "0.910", label: "average IoU on the two unseen videos" },
+          { value: "89.5%", label: "of test frames scored 0.85 or higher" },
+          { value: "44 ms", label: "per frame on an Apple M2 GPU, about 23 frames per second" },
+        ],
+        images: [
+          { src: "/images/projects/segmentation-input.png", caption: "Camera frame from an unseen video." },
+          { src: "/images/projects/segmentation-truth.png", caption: "Hand-labeled instruments." },
+          { src: "/images/projects/segmentation-otsu.png", caption: "Otsu baseline, IoU 0.26." },
+          { src: "/images/projects/segmentation-unet.png", caption: "My U-Net, IoU 0.93." },
+        ],
+        charts: [
+          {
+            title: "Average IoU on the two unseen videos",
+            bars: [
+              { label: "My U-Net", value: 0.910 },
+              { label: "Best challenge team", value: 0.893 },
+              { label: "Average of 10 teams", value: 0.731 },
+              { label: "Otsu baseline", value: 0.313 },
+            ],
+            note: "Only these two videos make a fair comparison. On the other eight, my model trained on earlier frames of the same videos, which the challenge teams could not do.",
+          },
+        ],
+      },
+      {
+        heading: "What I learned",
+        bullets: [
+          "Check the labels first. My early masks counted an ultrasound probe as an instrument. Matching the official labels and retraining raised the average IoU from 0.875 to 0.903, and smoother upscaling of the output brought it to 0.905.",
+          "Measure the noise. Retraining with a different random seed moved the score by up to 0.008, as much as any change to the loss or data augmentation that I tested.",
+        ],
+      },
+      {
+        heading: "Limitations",
+        text: "About half of the wrong pixels are within 5 pixels of an instrument's edge. The larger mistakes come from a few short stretches of video. The worst is a bright white instrument shaft close to the camera, a look that was rare in the training frames. At about 23 frames per second, the full pipeline is also slower than the 30 frames per second of the video.",
+        images: [
+          { src: "/images/projects/segmentation-miss-input.png", caption: "The hardest test frame, IoU 0.30." },
+          { src: "/images/projects/segmentation-miss-errors.png", caption: "Blue marks the parts of the instruments the model missed." },
+        ],
+      },
+      {
+        heading: "Future work",
+        bullets: [
+          "Train on more close-up, overexposed instruments",
+          "Add training examples of dark edges and screen transitions that get mistaken for instruments",
+          "Use higher-resolution input for sharper edges",
+          "Speed up image loading and resizing, since the network alone already runs at about 51 frames per second",
+        ],
+      },
+    ],
+    links: [
+      { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Surgical-Intrument-Segmentation" },
+      { label: "EndoVis 2017 challenge paper", url: "https://arxiv.org/abs/1902.06426" },
+    ],
+  },
+  {
     title: "Undercooked",
     subtitle: "The co-op cooking game Overcooked, rebuilt with real stations, RFID ingredients, and a live scoreboard.",
     year: "2026",

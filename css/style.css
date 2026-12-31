@@ -145,6 +145,7 @@ h2 {
   gap: 16px;
 }
 .project-card {
+  display: flex; flex-direction: column; justify-content: flex-start;
   text-align: left; width: 100%;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 16px; cursor: pointer;
