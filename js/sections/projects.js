@@ -5,7 +5,9 @@ import { image } from "../image.js";
 
 const projectCard = (project, index) => html`
   <button class="project-card" data-project="${index}" aria-haspopup="dialog">
-    <div class="card-thumb acc-${project.accent || "teal"}">${icon(project.icon || "folder")}</div>
+    ${project.cover
+      ? html`<div class="card-thumb card-cover">${image({ src: project.cover, sizes: "(max-width: 640px) 100vw, 400px" })}</div>`
+      : html`<div class="card-thumb acc-${project.accent || "teal"}">${icon(project.icon || "folder")}</div>`}
     <div class="card-title">${project.title}</div>
     <div class="card-sub">${project.subtitle}</div>
     ${tagRow(project.tags)}
@@ -20,7 +22,7 @@ const barChart = ({ title, unit = "", bars, note }) => {
         <div class="bar-row">
           <span class="bar-label">${label}</span>
           <span class="bar-track"><span class="bar-fill" style="width: ${max > 0 ? value / max * 100 : 0}%"></span></span>
-          <span class="bar-value">${value.toFixed(2)} ${unit}</span>
+          <span class="bar-value">${unit === "$" ? `$${value.toFixed(2)}` : `${value.toFixed(2)} ${unit}`}</span>
         </div>`)}
       ${note && html`<p class="chart-note">${note}</p>`}
     </figure>`;

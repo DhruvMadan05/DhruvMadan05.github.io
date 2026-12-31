@@ -4,11 +4,12 @@
 
 export const ABOUT = [
   "Hi, I'm Dhruv. I'm an undergraduate student at Worcester Polytechnic Institute (WPI) studying " +
-  "Robotics Engineering with a minor in Computer Science. I have a strong interest in robotics, automation, " +
+  "Robotics Engineering. I have a strong interest in robotics, automation, " +
   "and software development. Currently based in the Greater Boston Area.",
 
-  "I have experience working in various roles in robotics or robotics adjacent sectors and am currently " +
-  "working as a Systems Integration Intern at Johnson & Johnson MedTech.",
+  "I have experience working in various roles in robotics or robotics adjacent sectors, including as a " +
+  "Systems Integration Intern at Johnson & Johnson MedTech. I will be joining Johnson & Johnson MedTech " +
+  "full time as a Robotics Integration Engineer.",
 ];
 
 /* ============================================================

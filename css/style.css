@@ -145,6 +145,7 @@ h2 {
   gap: 16px;
 }
 .project-card {
+  display: flex; flex-direction: column; justify-content: flex-start;
   text-align: left; width: 100%;
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 16px; cursor: pointer;
@@ -156,6 +157,8 @@ h2 {
   height: 88px; border-radius: 8px; margin-bottom: 12px;
   display: flex; align-items: center; justify-content: center; font-size: 28px;
 }
+.card-cover { height: 132px; overflow: hidden; }
+.card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .card-title { font-family: var(--font-display); font-weight: 600; font-size: 16px; margin-bottom: 4px; }
 .card-sub { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin-bottom: 10px; }
 .tag-row { display: flex; gap: 6px; flex-wrap: wrap; }

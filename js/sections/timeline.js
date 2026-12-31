@@ -8,9 +8,11 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 /* Accepts "Jun" or "June"; unknown or missing months count as 0. */
 const monthNumber = month => MONTHS.indexOf(String(month).slice(0, 3).toLowerCase()) + 1;
 
+/* An entry with no end hasn't started yet, so it sorts with the current ones. */
 const endValue = entry =>
-  entry.end === PRESENT ? Infinity : entry.end * 12 + monthNumber(entry.endMonth);
-const startValue = entry => entry.start * 12 + monthNumber(entry.startMonth);
+  !entry.end || entry.end === PRESENT ? Infinity : entry.end * 12 + monthNumber(entry.endMonth);
+const startValue = entry =>
+  entry.start ? entry.start * 12 + monthNumber(entry.startMonth) : Number.MAX_SAFE_INTEGER;
 
 /* Newest first: latest end date, then latest start date. */
 function sortNewestFirst(entries) {
@@ -20,6 +22,9 @@ function sortNewestFirst(entries) {
 
 function dateRange({ start, startMonth, end, endMonth }) {
   const format = (month, year) => [month, year].filter(Boolean).join(" ");
+  if (!start) return "Upcoming";
+  if (!startMonth && start === end) return format(endMonth, end);
+  if (!end) return `Starting ${format(startMonth, start)}`;
   return `${format(startMonth, start)} — ${end === PRESENT ? PRESENT : format(endMonth, end)}`;
 }
 

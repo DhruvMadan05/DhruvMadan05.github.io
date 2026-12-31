@@ -121,6 +121,62 @@ export const OPTIMIZED_IMAGES = {
       1920
     ]
   },
+  "/images/projects/arm-ball-detection.png": {
+    "width": 712,
+    "height": 215,
+    "base": "/images/optimized/projects/arm-ball-detection-png-76a651ab",
+    "widths": [
+      480,
+      712
+    ]
+  },
+  "/images/projects/arm-pickup.jpg": {
+    "width": 1191,
+    "height": 808,
+    "base": "/images/optimized/projects/arm-pickup-jpg-ee1120f3",
+    "widths": [
+      480,
+      960,
+      1191
+    ]
+  },
+  "/images/projects/arm-setup.jpg": {
+    "width": 1211,
+    "height": 908,
+    "base": "/images/optimized/projects/arm-setup-jpg-c8596b01",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/arm-tracking-1.jpg": {
+    "width": 960,
+    "height": 600,
+    "base": "/images/optimized/projects/arm-tracking-1-jpg-ede15503",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/arm-tracking-2.jpg": {
+    "width": 960,
+    "height": 600,
+    "base": "/images/optimized/projects/arm-tracking-2-jpg-a2c49f83",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/arm-trajectories.png": {
+    "width": 865,
+    "height": 770,
+    "base": "/images/optimized/projects/arm-trajectories-png-dbdcca6b",
+    "widths": [
+      480,
+      865
+    ]
+  },
   "/images/projects/forcep-arm-placement.png": {
     "width": 562,
     "height": 450,
@@ -147,6 +203,219 @@ export const OPTIMIZED_IMAGES = {
       480,
       960,
       1000
+    ]
+  },
+  "/images/projects/rebar-align-after.png": {
+    "width": 449,
+    "height": 448,
+    "base": "/images/optimized/projects/rebar-align-after-png-5cce2dee",
+    "widths": [
+      449
+    ]
+  },
+  "/images/projects/rebar-align-before.png": {
+    "width": 449,
+    "height": 448,
+    "base": "/images/optimized/projects/rebar-align-before-png-e0275dea",
+    "widths": [
+      449
+    ]
+  },
+  "/images/projects/rebar-camera.png": {
+    "width": 574,
+    "height": 356,
+    "base": "/images/optimized/projects/rebar-camera-png-01a22bd6",
+    "widths": [
+      480,
+      574
+    ]
+  },
+  "/images/projects/rebar-cover.jpg": {
+    "width": 1211,
+    "height": 823,
+    "base": "/images/optimized/projects/rebar-cover-jpg-0c57437d",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/rebar-map.png": {
+    "width": 447,
+    "height": 447,
+    "base": "/images/optimized/projects/rebar-map-png-665b7044",
+    "widths": [
+      447
+    ]
+  },
+  "/images/projects/rebar-robot.jpg": {
+    "width": 1211,
+    "height": 878,
+    "base": "/images/optimized/projects/rebar-robot-jpg-8784aecb",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/rebar-sequence.png": {
+    "width": 1211,
+    "height": 561,
+    "base": "/images/optimized/projects/rebar-sequence-png-de0d6dce",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/segmentation-cover.png": {
+    "width": 1188,
+    "height": 640,
+    "base": "/images/optimized/projects/segmentation-cover-png-f8db8094",
+    "widths": [
+      480,
+      960,
+      1188
+    ]
+  },
+  "/images/projects/segmentation-input.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-input-png-c2b80283",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-miss-errors.png": {
+    "width": 500,
+    "height": 397,
+    "base": "/images/optimized/projects/segmentation-miss-errors-png-711945bb",
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/projects/segmentation-miss-input.png": {
+    "width": 500,
+    "height": 397,
+    "base": "/images/optimized/projects/segmentation-miss-input-png-103bc077",
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/projects/segmentation-otsu.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-otsu-png-da6e386a",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-truth.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-truth-png-8e43c556",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-unet.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-unet-png-3676e311",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/turtlebot-exploring.png": {
+    "width": 713,
+    "height": 444,
+    "base": "/images/optimized/projects/turtlebot-exploring-png-a314f39c",
+    "widths": [
+      480,
+      713
+    ]
+  },
+  "/images/projects/turtlebot-localize-done.png": {
+    "width": 566,
+    "height": 462,
+    "base": "/images/optimized/projects/turtlebot-localize-done-png-c36fdbb0",
+    "widths": [
+      480,
+      566
+    ]
+  },
+  "/images/projects/turtlebot-localize-start.png": {
+    "width": 570,
+    "height": 463,
+    "base": "/images/optimized/projects/turtlebot-localize-start-png-ca622674",
+    "widths": [
+      480,
+      570
+    ]
+  },
+  "/images/projects/turtlebot-map.png": {
+    "width": 1107,
+    "height": 783,
+    "base": "/images/optimized/projects/turtlebot-map-png-7ea9d069",
+    "widths": [
+      480,
+      960,
+      1107
+    ]
+  },
+  "/images/projects/turtlebot-return.png": {
+    "width": 607,
+    "height": 413,
+    "base": "/images/optimized/projects/turtlebot-return-png-e7cd3218",
+    "widths": [
+      480,
+      607
+    ]
+  },
+  "/images/projects/undercooked-pan.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-pan-jpg-fdbf0fcf",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/undercooked-plate.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-plate-jpg-7a6f3d57",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/undercooked-scoreboard.png": {
+    "width": 1600,
+    "height": 977,
+    "base": "/images/optimized/projects/undercooked-scoreboard-png-6dff513b",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/projects/undercooked-sink.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-sink-jpg-eee6fb92",
+    "widths": [
+      480,
+      960,
+      1211
     ]
   },
   "/images/square_headshot.jpg": {
