@@ -201,6 +201,7 @@ export const PROJECTS = [
       },
     ],
     links: [
+      { label: "Read the report", url: "/images/reports/forceps-fine-manipulation.pdf" },
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Fine-Forcep-Manipulation" },
     ],
   },
@@ -280,6 +281,7 @@ export const PROJECTS = [
       },
     ],
     links: [
+      { label: "September 2026 report", url: "/images/reports/surgical-instrument-segmentation.pdf" },
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Surgical-Intrument-Segmentation" },
       { label: "EndoVis 2017 challenge paper", url: "https://arxiv.org/abs/1902.06426" },
     ],
@@ -510,6 +512,7 @@ export const PROJECTS = [
     ],
     links: [
       { label: "Watch the demo", url: "https://youtu.be/OrKT54cp0UI" },
+      { label: "Read the report", url: "/images/reports/robot-arm-object-detection.pdf" },
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/4-dof_arm" },
     ],
   },
