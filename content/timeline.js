@@ -93,6 +93,12 @@ export const TIMELINE = [
     startMonth: "May",
     endMonth: "Aug",
     description: "",
+    details: [
+      "Developed software to analyze 100+ data sets and suggest improvements to reduce manufacturing defects.",
+      "Implemented hardware solutions to reduce molding damage, saving ~$150,000 annually due to a 90% reduction in damages.",
+      "Automated pre-testing procedures with a validated mechanical system, increasing consistency and efficiency. Reduced pre-testing procedure times by 70%.",
+      "Researched automated vision inspection systems to cut inspection times by 90%.",
+    ],
   },
   {
     type: "education",
