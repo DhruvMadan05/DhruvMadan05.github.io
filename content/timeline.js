@@ -19,6 +19,8 @@ export const TIMELINE = [
     type: "work",
     title: "Robotics Integration Engineer",
     org: "Johnson & Johnson MedTech",
+    start: 2027,
+    startMonth: "Aug",
     description: "Full-time position.",
   },
   {
@@ -48,6 +50,7 @@ export const TIMELINE = [
     start: 2026,
     startMonth: "June",
     end: 2026,
+    endMonth: "Aug",
     description: "",
   },
   {
