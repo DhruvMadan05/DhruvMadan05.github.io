@@ -208,4 +208,74 @@ export const PROJECTS = [
       { label: "Devpost", url: "https://devpost.com/software/undercooked-team-building-game" },
     ],
   },
+  {
+    title: "Ball-Sorting Robot Arm",
+    subtitle: "A 4-DOF arm that finds colored balls with a camera, picks them up and sorts them by color.",
+    year: "2025",
+    tags: ["MATLAB", "Kinematics", "Computer vision", "Trajectory planning"],
+    accent: "coral",
+    icon: "robot",
+    cover: "/images/projects/arm-pickup.jpg",
+    sections: [
+      {
+        heading: "Intro",
+        text: "Pick-and-place is one of the most common jobs for a robot arm, and it needs vision and motion to agree on where things are. We programmed an OpenManipulator-X, a small arm with four joints and a gripper, to spot colored balls on a checkerboard, pick each one up and drop it in the spot for its color.",
+        images: [{ src: "/images/projects/arm-setup.jpg", caption: "The arm drops off a green ball, with a red and a yellow one still to sort." }],
+      },
+      {
+        heading: "Team",
+        text: "This was a five-person project with Evan Kaba, Brian Grande, Luhai Tang and Warren Yun for RBE 3001 (Unified Robotics III) at WPI. We built the software over seven weeks, one lab at a time.",
+      },
+      {
+        heading: "Methods: finding the balls",
+        bullets: [
+          "Calibration: photos of the checkerboard correct for lens distortion and link camera pixels to positions in front of the robot",
+          "Detection: everything outside the board is masked out, then a color filter for each of the four colors finds the center of every ball",
+          "Height correction: a ball sits above the board, so its center seems farther from the camera than it really is. We used the ball's size to shift the estimate back.",
+        ],
+        images: [{ src: "/images/projects/arm-ball-detection.png", caption: "The camera's view after masking, ready for the color filters." }],
+      },
+      {
+        heading: "Methods: moving the arm",
+        bullets: [
+          "Inverse kinematics: equations we derived by hand turn a target position and gripper angle into four joint angles",
+          "Trajectories: quintic curves start and end each move with zero speed and acceleration, so the arm does not jerk",
+          "Live tracking: a second controller uses the arm's Jacobian to step toward a moving ball, re-reading the camera as it goes",
+        ],
+        images: [{ src: "/images/projects/arm-trajectories.png", caption: "A quintic path eases in and out more gently than a cubic one." }],
+      },
+      {
+        heading: "Results",
+        stats: [
+          { value: "4 colors", label: "sorted, each to its own drop-off spot" },
+          { value: "0.37 px", label: "average camera calibration error, under our 1 px limit" },
+        ],
+        text: "In the demo video, the arm clears balls from the board one after another. It also follows a ball moved around by hand.",
+        images: [
+          { src: "/images/projects/arm-tracking-1.jpg", caption: "Live tracking: the arm reaches out toward the ball." },
+          { src: "/images/projects/arm-tracking-2.jpg", caption: "Two seconds later, it has turned to follow it." },
+        ],
+      },
+      {
+        heading: "Limitations",
+        bullets: [
+          "Changes in lighting threw off the color filters, which then had to be retuned by hand. Missed detections led to missed pickups.",
+          "The Jacobian controller could not hold the gripper pointing straight down, so we used the hand-derived equations for picking.",
+          "We did not measure how often pickups succeeded.",
+        ],
+      },
+      {
+        heading: "Future work",
+        bullets: [
+          "Make the camera calibration and color detection hold up under different lighting",
+          "Smooth out the motion between pickups to sort faster",
+          "Try trajectory optimization that accounts for the arm's dynamics",
+        ],
+      },
+    ],
+    links: [
+      { label: "Watch the demo", url: "https://youtu.be/OrKT54cp0UI" },
+      { label: "View on GitHub", url: "https://github.com/DhruvMadan05/4-dof_arm" },
+    ],
+  },
 ];
