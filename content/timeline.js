@@ -7,14 +7,22 @@
    type         "work" or "education"
    title        your role or degree
    org          company or school
-   start        year, e.g. 2025
-   end          year, or "Present"
+   start        year, e.g. 2025. Leave out to show "Upcoming"
+   end          year, or "Present". Leave out for a job that hasn't started yet
    startMonth   month name (optional), e.g. "May"
    endMonth     month name (optional), e.g. "Aug"
    description  one or two sentences (optional)
    ============================================================ */
 
 export const TIMELINE = [
+  {
+    type: "work",
+    title: "Robotics Integration Engineer",
+    org: "Johnson & Johnson MedTech",
+    start: 2027,
+    startMonth: "Aug",
+    description: "Full-time position.",
+  },
   {
     type: "work",
     title: "Teaching Assistant",
@@ -41,7 +49,8 @@ export const TIMELINE = [
     org: "Johnson & Johnson MedTech",
     start: 2026,
     startMonth: "June",
-    end: "Present",
+    end: 2026,
+    endMonth: "Aug",
     description: "",
   },
   {
@@ -79,16 +88,6 @@ export const TIMELINE = [
     title: "M.S. Robotics Engineering",
     org: "Worcester Polytechnic Institute (WPI)",
     start: 2027,
-    end: 2027,
-    endMonth: "December",
-    description: "Focus on robotics and automation.",
-  },
-  {
-    type: "education",
-    title: "Minor in Computer Science",
-    org: "Worcester Polytechnic Institute (WPI)",
-    start: 2023,
-    startMonth: "Aug",
     end: 2027,
     endMonth: "May",
     description: "Focus on robotics and automation.",
