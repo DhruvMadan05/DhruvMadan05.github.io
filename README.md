@@ -38,13 +38,24 @@ work, because browsers block JavaScript modules on `file://` pages.
 After adding or replacing a `.jpg` or `.png`, run:
 
 ```sh
-pip install Pillow                   # first time only
-python3 scripts/strip_metadata.py    # removes GPS location etc. from images/photos (rewrites the files)
+pip install Pillow pikepdf           # first time only
+python3 scripts/strip_metadata.py    # removes GPS location etc. from photos and PDFs in images/
 python3 scripts/optimize_images.py   # makes small, fast-loading copies
 ```
 
-Run the strip script once per batch of new photos, since each run re-saves the
-JPEGs. If you skip `optimize_images.py`, new photos still work but load slowly.
+Run the strip script **before you commit**: once a photo is pushed, its
+location stays in the repo's history even if you clean it later. Files that are
+already clean are not touched. If you skip `optimize_images.py`, new photos
+still work but load slowly.
+
+## Privacy and security
+
+- Every push and pull request runs `scripts/check_metadata.py`, which fails if a
+  photo or PDF still has private metadata. It is a safety net, not a
+  replacement for the strip script, because by then the file is already public.
+- Each page has a Content-Security-Policy tag listing where scripts, images and
+  fonts may load from. To embed something from another site (a video, analytics),
+  add that site to the tag in every page's HTML file.
 
 ## Common changes
 
@@ -67,7 +78,7 @@ js/
   html.js       small helpers for building HTML safely
   image.js      picks the right image size for each screen
 fonts/          self-hosted fonts (SIL Open Font License)
-scripts/        photo tools
+scripts/        photo and privacy tools
 */index.html    one folder per page, which gives clean URLs like /about/
 *.html          redirects from old URLs such as /about.html
 ```
