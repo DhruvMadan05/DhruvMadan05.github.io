@@ -121,6 +121,62 @@ export const OPTIMIZED_IMAGES = {
       1920
     ]
   },
+  "/images/projects/arm-ball-detection.png": {
+    "width": 712,
+    "height": 215,
+    "base": "/images/optimized/projects/arm-ball-detection-png-76a651ab",
+    "widths": [
+      480,
+      712
+    ]
+  },
+  "/images/projects/arm-pickup.jpg": {
+    "width": 1191,
+    "height": 808,
+    "base": "/images/optimized/projects/arm-pickup-jpg-ee1120f3",
+    "widths": [
+      480,
+      960,
+      1191
+    ]
+  },
+  "/images/projects/arm-setup.jpg": {
+    "width": 1211,
+    "height": 908,
+    "base": "/images/optimized/projects/arm-setup-jpg-c8596b01",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/arm-tracking-1.jpg": {
+    "width": 960,
+    "height": 600,
+    "base": "/images/optimized/projects/arm-tracking-1-jpg-ede15503",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/arm-tracking-2.jpg": {
+    "width": 960,
+    "height": 600,
+    "base": "/images/optimized/projects/arm-tracking-2-jpg-a2c49f83",
+    "widths": [
+      480,
+      960
+    ]
+  },
+  "/images/projects/arm-trajectories.png": {
+    "width": 865,
+    "height": 770,
+    "base": "/images/optimized/projects/arm-trajectories-png-dbdcca6b",
+    "widths": [
+      480,
+      865
+    ]
+  },
   "/images/projects/forcep-arm-placement.png": {
     "width": 562,
     "height": 450,
