@@ -23,6 +23,7 @@
      bullets    ["point", "point"]
      stats      [{ value: "70%", label: "what it means" }]
      charts     [{ title, unit, bars: [{ label, value }], note }]
+                (a unit of "$" goes before the number)
      images     [{ src: "/images/projects/robot.jpg", caption: "what it shows" }]
    ============================================================ */
 
@@ -114,6 +115,97 @@ export const PROJECTS = [
     ],
     links: [
       { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Fine-Forcep-Manipulation" },
+    ],
+  },
+  {
+    title: "Undercooked",
+    subtitle: "The co-op cooking game Overcooked, rebuilt with real stations, RFID ingredients, and a live scoreboard.",
+    year: "2026",
+    tags: ["ESP32", "C++", "RFID", "ESP-NOW", "Python", "FastAPI"],
+    accent: "amber",
+    icon: "chef-hat",
+    cover: "/images/projects/undercooked-sink.jpg",
+    sections: [
+      {
+        heading: "Intro",
+        text: "Overcooked is a great team game, but it stays on a screen. We turned it into a physical kitchen for clubs, classes, and team events. Players chop, fry, and wash at real stations, pass food to each other, and race to finish orders before time runs out.",
+        images: [{ src: "/images/projects/undercooked-sink.jpg", caption: "A plate being washed at the sink station. The lights turn green when it is clean." }],
+      },
+      {
+        heading: "My role",
+        text: "This was a three-person project with Ryan Ranjitkar and Luhai Tang for SASEhack 2026. I worked on the game server and scoreboard, the wireless link, the code all stations share, and the cutting board and plate stations.",
+      },
+      {
+        heading: "How it plays",
+        bullets: [
+          "Each ingredient is a cutout with an RFID tag. Placing it on a station starts a task.",
+          "Cutting board: press a switch to chop",
+          "Frying pan: copy the joystick moves on the screen before the food burns",
+          "Deep fryer: raise and lower your hand to follow a moving target",
+          "Sink: scrub a joystick in circles to clean a dirty plate",
+          "Plate the food, then tap the plate at the delivery station to score",
+        ],
+        images: [
+          { src: "/images/projects/undercooked-pan.jpg", caption: "The frying pan station with a patty on its reader. The small screen shows the next move." },
+          { src: "/images/projects/undercooked-plate.jpg", caption: "A potato on a plate. Each plate has its own reader, lights, and batteries." },
+        ],
+      },
+      {
+        heading: "Methods",
+        bullets: [
+          "Stations: each has an ESP32, an RFID reader, and a light strip, plus a control such as a joystick if it needs one",
+          "Wireless link: stations talk over ESP-NOW to one ESP32 plugged into the laptop, and important messages are resent until they are confirmed",
+          "Game server: a Python program on the laptop keeps all the rules, orders, and progress, so food can move between stations without losing its place",
+          "Scoreboard: a web page that updates 10 times a second",
+          "Simulator: virtual stations let us run the whole game without any hardware",
+        ],
+        images: [{ src: "/images/projects/undercooked-scoreboard.png", caption: "The scoreboard partway through a simulated round." }],
+      },
+      {
+        heading: "Results",
+        stats: [
+          { value: "6", label: "kinds of station: cutting board, pan, deep fryer, sink, plate, and delivery" },
+          { value: "~$130", label: "estimated parts cost for a full kitchen of 8 stations" },
+          { value: "123", label: "automated tests passing on the game server" },
+        ],
+        text: "We built it over a hackathon weekend and demoed it on real hardware.",
+        charts: [
+          {
+            title: "Estimated parts cost for 8 stations",
+            unit: "$",
+            bars: [
+              { label: "ESP32 boards", value: 54 },
+              { label: "Wiring and cases", value: 36 },
+              { label: "RFID readers", value: 18 },
+              { label: "Switches and joysticks", value: 9 },
+              { label: "Light strips", value: 8 },
+              { label: "RFID tags", value: 4.5 },
+            ],
+            note: "Rough unit prices, including the ESP32 and reader that connect to the laptop.",
+          },
+        ],
+      },
+      {
+        heading: "Limitations",
+        bullets: [
+          "Each station reads one tag at a time.",
+          "The stations are still breadboards, cardboard, and tape.",
+          "The joystick and hand controls need more tuning with real players.",
+        ],
+      },
+      {
+        heading: "Future work",
+        bullets: [
+          "Add new kitchens and harder recipes",
+          "3D print sturdy cases for the stations",
+          "Add more kinds of station and support bigger teams",
+        ],
+      },
+    ],
+    links: [
+      { label: "Watch the demo", url: "https://www.youtube.com/watch?v=f_-0I1AABN8" },
+      { label: "View on GitHub", url: "https://github.com/DhruvMadan05/Undercooked_IRL" },
+      { label: "Devpost", url: "https://devpost.com/software/undercooked-team-building-game" },
     ],
   },
 ];
