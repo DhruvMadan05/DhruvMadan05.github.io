@@ -289,8 +289,8 @@ export const PROJECTS = [
     ],
   },
   {
-    title: "Ball-Sorting Robot Arm",
-    subtitle: "A 4-DOF arm that finds colored balls with a camera, picks them up and sorts them by color.",
+    title: "4-DOF Robot Arm with Object Detection",
+    subtitle: "Finds colored balls with a camera, picks them up and sorts them by color.",
     year: "2025",
     tags: ["MATLAB", "Kinematics", "Computer vision", "Trajectory planning"],
     accent: "coral",
