@@ -22,7 +22,7 @@ const barChart = ({ title, unit = "", bars, note }) => {
         <div class="bar-row">
           <span class="bar-label">${label}</span>
           <span class="bar-track"><span class="bar-fill" style="width: ${max > 0 ? value / max * 100 : 0}%"></span></span>
-          <span class="bar-value">${value.toFixed(2)} ${unit}</span>
+          <span class="bar-value">${unit === "$" ? `$${value.toFixed(2)}` : `${value.toFixed(2)} ${unit}`}</span>
         </div>`)}
       ${note && html`<p class="chart-note">${note}</p>`}
     </figure>`;
