@@ -127,15 +127,15 @@ export const PROJECTS = [
     sections: [
       {
         heading: "Intro",
-        text: "Before software can track or guide a surgical robot, it has to know which pixels in the camera view are instruments. I trained a neural network to mark them in da Vinci surgery video from the EndoVis 2017 challenge, then compared it with a classical method and the 10 teams that entered the challenge. I built it for RBE 544 at WPI.",
-        images: [{ src: "/images/projects/segmentation-cover.png", caption: "The network's prediction, in teal, on a video it never saw in training." }],
+        text: "A surgical robot estimates where its tools are from its joints, and cable stretch and friction make that estimate drift. The camera could help correct it, but first software has to know which pixels are instruments. I trained a neural network to mark them in da Vinci video of pig surgeries from the EndoVis 2017 challenge, then compared it with a classical method and the 10 teams that entered. This was my individual project for RBE 544 at WPI.",
+        images: [{ src: "/images/projects/segmentation-cover.png", caption: "Instruments the network found, in teal, in a video it never saw in training. The background is blurred and darkened." }],
       },
       {
         heading: "Methods",
         bullets: [
           "Data: 1,800 training frames from eight videos, and 1,200 test frames that include two videos kept out of training",
           "Baseline: Otsu thresholding, which separates gray metal from colorful tissue without any learning",
-          "Model: a U-Net with a ResNet34 encoder pretrained on ImageNet, trained for 25 epochs with a Dice loss",
+          "Model: a U-Net with a ResNet34 encoder pretrained on ImageNet, trained for 25 epochs with a Dice loss because instruments fill only a small part of most frames",
           "Scoring: intersection over union (IoU), the overlap between the predicted and true instrument areas, where 1 is a perfect match",
         ],
       },
@@ -175,7 +175,7 @@ export const PROJECTS = [
       },
       {
         heading: "Limitations",
-        text: "About half of the wrong pixels are within 5 pixels of an instrument's edge. The larger mistakes come from a few short stretches of video. The worst is a bright white instrument shaft close to the camera, a look that was rare in the training frames.",
+        text: "About half of the wrong pixels are within 5 pixels of an instrument's edge. The larger mistakes come from a few short stretches of video. The worst is a bright white instrument shaft close to the camera, a look that was rare in the training frames. At about 23 frames per second, the full pipeline is also slower than the 30 frames per second of the video.",
         images: [
           { src: "/images/projects/segmentation-miss-input.png", caption: "The hardest test frame, IoU 0.30." },
           { src: "/images/projects/segmentation-miss-errors.png", caption: "Blue marks the parts of the instruments the model missed." },
@@ -187,6 +187,7 @@ export const PROJECTS = [
           "Train on more close-up, overexposed instruments",
           "Add training examples of dark edges and screen transitions that get mistaken for instruments",
           "Use higher-resolution input for sharper edges",
+          "Speed up image loading and resizing, since the network alone already runs at about 51 frames per second",
         ],
       },
     ],

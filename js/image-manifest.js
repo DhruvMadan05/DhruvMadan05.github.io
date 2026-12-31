@@ -150,12 +150,13 @@ export const OPTIMIZED_IMAGES = {
     ]
   },
   "/images/projects/segmentation-cover.png": {
-    "width": 594,
-    "height": 320,
-    "base": "/images/optimized/projects/segmentation-cover-png-43afe814",
+    "width": 1188,
+    "height": 640,
+    "base": "/images/optimized/projects/segmentation-cover-png-f8db8094",
     "widths": [
       480,
-      594
+      960,
+      1188
     ]
   },
   "/images/projects/segmentation-input.png": {
