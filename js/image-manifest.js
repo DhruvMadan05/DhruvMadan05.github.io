@@ -205,6 +205,69 @@ export const OPTIMIZED_IMAGES = {
       1000
     ]
   },
+  "/images/projects/rebar-align-after.png": {
+    "width": 449,
+    "height": 448,
+    "base": "/images/optimized/projects/rebar-align-after-png-5cce2dee",
+    "widths": [
+      449
+    ]
+  },
+  "/images/projects/rebar-align-before.png": {
+    "width": 449,
+    "height": 448,
+    "base": "/images/optimized/projects/rebar-align-before-png-e0275dea",
+    "widths": [
+      449
+    ]
+  },
+  "/images/projects/rebar-camera.png": {
+    "width": 574,
+    "height": 356,
+    "base": "/images/optimized/projects/rebar-camera-png-01a22bd6",
+    "widths": [
+      480,
+      574
+    ]
+  },
+  "/images/projects/rebar-cover.jpg": {
+    "width": 1211,
+    "height": 823,
+    "base": "/images/optimized/projects/rebar-cover-jpg-0c57437d",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/rebar-map.png": {
+    "width": 447,
+    "height": 447,
+    "base": "/images/optimized/projects/rebar-map-png-665b7044",
+    "widths": [
+      447
+    ]
+  },
+  "/images/projects/rebar-robot.jpg": {
+    "width": 1211,
+    "height": 878,
+    "base": "/images/optimized/projects/rebar-robot-jpg-8784aecb",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/rebar-sequence.png": {
+    "width": 1211,
+    "height": 561,
+    "base": "/images/optimized/projects/rebar-sequence-png-de0d6dce",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
   "/images/projects/segmentation-cover.png": {
     "width": 1188,
     "height": 640,
