@@ -149,6 +149,46 @@ export const OPTIMIZED_IMAGES = {
       1000
     ]
   },
+  "/images/projects/undercooked-pan.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-pan-jpg-fdbf0fcf",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/undercooked-plate.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-plate-jpg-7a6f3d57",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
+  "/images/projects/undercooked-scoreboard.png": {
+    "width": 1600,
+    "height": 977,
+    "base": "/images/optimized/projects/undercooked-scoreboard-png-6dff513b",
+    "widths": [
+      480,
+      960,
+      1600
+    ]
+  },
+  "/images/projects/undercooked-sink.jpg": {
+    "width": 1211,
+    "height": 680,
+    "base": "/images/optimized/projects/undercooked-sink-jpg-eee6fb92",
+    "widths": [
+      480,
+      960,
+      1211
+    ]
+  },
   "/images/square_headshot.jpg": {
     "width": 3152,
     "height": 3152,
