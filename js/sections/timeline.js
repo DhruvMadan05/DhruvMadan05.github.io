@@ -28,13 +28,21 @@ function dateRange({ start, startMonth, end, endMonth }) {
   return `${format(startMonth, start)} — ${end === PRESENT ? PRESENT : format(endMonth, end)}`;
 }
 
+const timelineHeading = entry => html`
+  <span class="timeline-dates">${dateRange(entry)}</span>
+  <span class="timeline-title">${entry.title}<span class="type-badge ${entry.type}">${entry.type}</span></span>
+  <span class="timeline-org">${entry.org}</span>
+  ${entry.description && html`<span class="timeline-desc">${entry.description}</span>`}`;
+
+/* Entries with `details` open on click; the rest are plain. */
 const timelineItem = entry => html`
   <div class="timeline-item ${entry.type}">
     <span class="timeline-dot" aria-hidden="true"></span>
-    <div class="timeline-dates">${dateRange(entry)}</div>
-    <div class="timeline-title">${entry.title}<span class="type-badge ${entry.type}">${entry.type}</span></div>
-    <div class="timeline-org">${entry.org}</div>
-    ${entry.description && html`<div class="timeline-desc">${entry.description}</div>`}
+    ${entry.details?.length ? html`
+      <details class="timeline-details">
+        <summary>${timelineHeading(entry)}<span class="timeline-toggle">Details</span></summary>
+        <ul>${entry.details.map(point => html`<li>${point}</li>`)}</ul>
+      </details>` : timelineHeading(entry)}
   </div>`;
 
 const resumeEntry = entry => html`
