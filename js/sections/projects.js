@@ -5,7 +5,9 @@ import { image } from "../image.js";
 
 const projectCard = (project, index) => html`
   <button class="project-card" data-project="${index}" aria-haspopup="dialog">
-    <div class="card-thumb acc-${project.accent || "teal"}">${icon(project.icon || "folder")}</div>
+    ${project.cover
+      ? html`<div class="card-thumb card-cover">${image({ src: project.cover, sizes: "(max-width: 640px) 100vw, 400px" })}</div>`
+      : html`<div class="card-thumb acc-${project.accent || "teal"}">${icon(project.icon || "folder")}</div>`}
     <div class="card-title">${project.title}</div>
     <div class="card-sub">${project.subtitle}</div>
     ${tagRow(project.tags)}

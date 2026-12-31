@@ -10,6 +10,8 @@
    tags         technologies / skills
    accent       "teal" | "purple" | "coral" | "blue" | "amber"
    icon         any icon name from https://tabler.io/icons
+   cover        photo shown on the card instead of the icon (optional),
+                e.g. "/images/projects/robot.jpg"
    description  paragraph shown when the card is opened
    highlights   bullet points (optional)
    links        buttons (optional)
@@ -32,6 +34,7 @@ export const PROJECTS = [
     tags: ["Python", "ROS 2", "AMBF", "dVRK", "Motion planning", "PDDL"],
     accent: "teal",
     icon: "needle-thread",
+    cover: "/images/projects/forcep-threading.png",
     sections: [
       {
         heading: "Intro",
