@@ -55,7 +55,7 @@ export const TIMELINE = [
   },
   {
     type: "work",
-    title: "Software Engineer",
+    title: "Software Engineering Intern",
     org: "Brooks Automation",
     start: 2025,
     end: 2026,
