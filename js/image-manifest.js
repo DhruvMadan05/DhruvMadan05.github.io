@@ -149,6 +149,70 @@ export const OPTIMIZED_IMAGES = {
       1000
     ]
   },
+  "/images/projects/segmentation-cover.png": {
+    "width": 1188,
+    "height": 640,
+    "base": "/images/optimized/projects/segmentation-cover-png-f8db8094",
+    "widths": [
+      480,
+      960,
+      1188
+    ]
+  },
+  "/images/projects/segmentation-input.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-input-png-c2b80283",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-miss-errors.png": {
+    "width": 500,
+    "height": 397,
+    "base": "/images/optimized/projects/segmentation-miss-errors-png-711945bb",
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/projects/segmentation-miss-input.png": {
+    "width": 500,
+    "height": 397,
+    "base": "/images/optimized/projects/segmentation-miss-input-png-103bc077",
+    "widths": [
+      480,
+      500
+    ]
+  },
+  "/images/projects/segmentation-otsu.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-otsu-png-da6e386a",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-truth.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-truth-png-8e43c556",
+    "widths": [
+      480,
+      602
+    ]
+  },
+  "/images/projects/segmentation-unet.png": {
+    "width": 602,
+    "height": 480,
+    "base": "/images/optimized/projects/segmentation-unet-png-3676e311",
+    "widths": [
+      480,
+      602
+    ]
+  },
   "/images/projects/undercooked-pan.jpg": {
     "width": 1211,
     "height": 680,
