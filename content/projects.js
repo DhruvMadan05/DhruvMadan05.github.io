@@ -35,7 +35,7 @@ export const PROJECTS = [
     sections: [
       {
         heading: "Intro",
-        text: "Threading a needle takes tight tolerances and the right approach angle, two things that also make robotic surgery hard. We used the needle-threading task from the IROS 2026 Forceps-Based Fine Manipulation Challenge to plan precise two-arm motion in simulation. One arm brings the thread to a needle eye and the other takes it on the far side.",
+        text: "Threading a needle takes tight tolerances and the right approach angle, two things that also make robotic surgery hard. We used the needle-threading task from the IROS 2026 Forceps-Based Fine Manipulation Challenge to run two simulated surgical robot arms with no human control. One arm brings the thread to a needle eye and the other takes it on the far side.",
         images: [{ src: "/images/projects/forcep-threading.png", caption: "Both grippers line up on either side of the green needle eye." }],
       },
       {
@@ -47,7 +47,7 @@ export const PROJECTS = [
         bullets: [
           "Simulation: two da Vinci Research Kit (dVRK) arms and a bracket with three needles in AMBF",
           "Arm placement: a search for base positions that let both arms reach as many needle eyes as possible",
-          "Task planning: PDDL and a state machine order the 24 steps of a run",
+          "Task planning: a PDDL planner compares 16 needle orders and directions and picks the one with the least arm travel",
           "Motion planning: inverse kinematics and RRT-Connect find collision-free paths",
         ],
         images: [
@@ -58,10 +58,12 @@ export const PROJECTS = [
       {
         heading: "Results",
         stats: [
-          { value: "5 of 8", label: "full runs completed with exact eye positions" },
-          { value: "0.16 mm", label: "average distance from the eye center" },
+          { value: "14 of 24", label: "trials threaded all three needles" },
+          { value: "55 of 72", label: "needle eyes threaded" },
+          { value: "0.16 mm", label: "average distance from the eye center with exact eye positions" },
           { value: "70%", label: "of 1,684 needle-eye cases reachable in the arm placement study" },
         ],
+        text: "With exact needle positions, 5 of 8 trials succeeded. The other 16 trials added position or tilt errors to test how much the system could handle.",
         charts: [
           {
             title: "Average distance from the eye center, by error added to the eye position",
@@ -74,13 +76,13 @@ export const PROJECTS = [
               { label: "2 mm", value: 1.72 },
               { label: "2.5 mm", value: 1.64 },
             ],
-            note: "Completed handoffs only, from 2 to 8 runs per row. All stayed inside the opening.",
+            note: "Completed handoffs only, from 2 to 8 trials per row. All stayed inside the opening.",
           },
           {
             title: "Average planning time per move",
             unit: "s",
             bars: [
-              { label: "Planner used in the runs", value: 4.47 },
+              { label: "Planner used in the trials", value: 4.47 },
               { label: "Lighter path cleanup", value: 0.94 },
               { label: "Straight line first", value: 0.45 },
             ],
@@ -91,8 +93,8 @@ export const PROJECTS = [
       {
         heading: "Limitations",
         bullets: [
-          "The runs had no physical thread. An eye counted as threaded when the line between the two gripper tips passed cleanly through it.",
-          "The planner does not check the gripper jaws against the needle rings, and that contact jammed an arm in some runs.",
+          "No thread was simulated. An eye counted as threaded when the line between the two gripper tips passed cleanly through it.",
+          "The planner does not check the gripper jaws against the needle rings, and that contact jammed an arm in some trials.",
           "With its stricter approach angles, the motion planner could reach an estimated 35% of the 1,684 cases, half of what the placement study found.",
           "Tilting the needle eyes by 5 to 10 degrees often left no valid arm pose.",
         ],
@@ -100,10 +102,10 @@ export const PROJECTS = [
       {
         heading: "Future work",
         bullets: [
-          "Check the jaws against the needle rings during every move",
+          "Check for contact around the needle eyes and rings more accurately",
+          "Use smoother paths and speed profiles for the arms",
           "Move the faster planner into the full system",
-          "Allow a wider range of approach angles for tilted needles",
-          "Smooth the arm motion so it can safely run faster",
+          "Simulate a realistic thread, then test on physical dVRK hardware",
         ],
       },
     ],
