@@ -289,6 +289,73 @@ export const PROJECTS = [
     ],
   },
   {
+    title: "Autonomous Maze-Mapping Robot",
+    subtitle: "A TurtleBot3 that explores an unknown maze, maps it with LiDAR, and drives itself back to the start.",
+    year: "2025",
+    tags: ["Python", "ROS", "SLAM", "OpenCV", "Path planning", "TurtleBot3"],
+    accent: "blue",
+    icon: "map-search",
+    cover: "/images/projects/turtlebot-return.png",
+    sections: [
+      {
+        heading: "Intro",
+        text: "Robot vacuums and self-driving cars both have to map a place while working out where they are in it, a problem called SLAM (simultaneous localization and mapping). We programmed a TurtleBot3, a small wheeled robot with a LiDAR scanner, to do this in a maze it had never seen. The final challenge was the \"kidnapped robot\" problem: pick the robot up, put it down somewhere else, and have it work out where it is.",
+        images: [{ src: "/images/projects/turtlebot-exploring.png", caption: "Partway through exploring. Green is what the LiDAR sees, red is the safety margin around walls, and yellow marks the edges of the unknown." }],
+      },
+      {
+        heading: "My role",
+        text: "This was a four-person project with Ryan Ranjitkar, Kerry Xiao and Luhai Tang for RBE 3002 (Unified Robotics IV) at WPI. I worked on the frontier finder and the path planner, including making them run faster and tuning how the robot picks its next goal and its route.",
+      },
+      {
+        heading: "Methods",
+        bullets: [
+          "Mapping: the GMapping package turns LiDAR scans and wheel motion into a 2D map",
+          "Exploring: our frontier finder looks for open space that borders the unknown, ignores spots the robot can't reach, and sends it to the closest one",
+          "Path planning: our own A* planner keeps a margin around walls and favors routes with more clearance and fewer turns",
+          "Driving: a pure pursuit controller steers toward a point a short way ahead on the path, and slows down or turns in place for sharp corners",
+          "Finding itself again: the AMCL package spreads thousands of guesses across the saved map, then narrows them down by comparing each one with the LiDAR scan",
+        ],
+        images: [
+          { src: "/images/projects/turtlebot-localize-start.png", caption: "Finding itself: each small arrow is a guess at where the robot could be." },
+          { src: "/images/projects/turtlebot-localize-done.png", caption: "The guesses close in on one spot, and the scan in green lines up with the walls." },
+        ],
+      },
+      {
+        heading: "Results",
+        stats: [
+          { value: "101 s", label: "to explore the whole maze and return to the start" },
+          { value: "All", label: "reachable frontiers visited, with minimal human help" },
+          { value: "1 radius", label: "of the robot, at most, from its starting spot after returning" },
+        ],
+        text: "Mapping and returning to the start worked on the real robot. The kidnapped robot challenge did not: in the final demo the robot could not reliably find itself after being moved, and needed significant human help.",
+        images: [
+          { src: "/images/projects/turtlebot-return.png", caption: "Exploration done. The thin black line is the planned path back to the start." },
+          { src: "/images/projects/turtlebot-map.png", caption: "One of the finished maps. Black is wall and white is open floor." },
+        ],
+      },
+      {
+        heading: "Limitations",
+        bullets: [
+          "Finding itself again worked in the run pictured above, but not in the final demo.",
+          "The robot did not correct its map when it came back to a place it had already seen, so small position errors could build up.",
+          "Always going to the closest frontier is simple, but it is not always the fastest way to cover a maze.",
+        ],
+      },
+      {
+        heading: "Future work",
+        bullets: [
+          "Correct the map when the robot revisits a place (loop closure)",
+          "Recover its position more reliably after being moved",
+          "Plan exploration across the whole map instead of one frontier at a time",
+          "Smooth the paths and adjust how far ahead the robot looks, so it can drive faster",
+        ],
+      },
+    ],
+    links: [
+      { label: "View on GitHub", url: "https://github.com/DhruvMadan05/TurtleBot_SLAM" },
+    ],
+  },
+  {
     title: "4-DOF Robot Arm with Object Detection",
     subtitle: "Finds colored balls with a camera, picks them up and sorts them by color.",
     year: "2025",

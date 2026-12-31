@@ -269,6 +269,52 @@ export const OPTIMIZED_IMAGES = {
       602
     ]
   },
+  "/images/projects/turtlebot-exploring.png": {
+    "width": 713,
+    "height": 444,
+    "base": "/images/optimized/projects/turtlebot-exploring-png-a314f39c",
+    "widths": [
+      480,
+      713
+    ]
+  },
+  "/images/projects/turtlebot-localize-done.png": {
+    "width": 566,
+    "height": 462,
+    "base": "/images/optimized/projects/turtlebot-localize-done-png-c36fdbb0",
+    "widths": [
+      480,
+      566
+    ]
+  },
+  "/images/projects/turtlebot-localize-start.png": {
+    "width": 570,
+    "height": 463,
+    "base": "/images/optimized/projects/turtlebot-localize-start-png-ca622674",
+    "widths": [
+      480,
+      570
+    ]
+  },
+  "/images/projects/turtlebot-map.png": {
+    "width": 1107,
+    "height": 783,
+    "base": "/images/optimized/projects/turtlebot-map-png-7ea9d069",
+    "widths": [
+      480,
+      960,
+      1107
+    ]
+  },
+  "/images/projects/turtlebot-return.png": {
+    "width": 607,
+    "height": 413,
+    "base": "/images/optimized/projects/turtlebot-return-png-e7cd3218",
+    "widths": [
+      480,
+      607
+    ]
+  },
   "/images/projects/undercooked-pan.jpg": {
     "width": 1211,
     "height": 680,
