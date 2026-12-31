@@ -29,6 +29,93 @@
 
 export const PROJECTS = [
   {
+    title: "Autonomous Rebar-Tying Robot",
+    subtitle: "A tracked robot that lines itself up on a rebar grid and places a tying tool over each crossing.",
+    year: "2026",
+    tags: ["ROS 2", "Jetson", "Computer vision", "SAM3", "Teensy", "Mechanical design"],
+    accent: "coral",
+    icon: "robot",
+    cover: "/images/projects/rebar-cover.jpg",
+    sections: [
+      {
+        heading: "Intro",
+        text: "Before concrete is poured, the steel rebar inside it has to be tied together where the bars cross. Most of that is still done by hand, bent over, for thousands of ties. We built a robot that sits on the rebar mat, lines itself up with the grid, and moves a tying tool from one crossing to the next. New England Infrastructure, a civil engineering contractor, sponsored the project, and a patent is pending.",
+        images: [{ src: "/images/projects/rebar-robot.jpg", caption: "The finished robot on the outdoor test mat, with the tying tool on the front." }],
+      },
+      {
+        heading: "The team",
+        text: "This was my Major Qualifying Project, WPI's senior capstone, with Adam Buier and Brian Grande. All three of us shared the design, building, testing, and report. Warwick Barker of New England Infrastructure contributed to the close-range camera and gamepad code.",
+      },
+      {
+        heading: "How it works",
+        bullets: [
+          "Line up: a depth camera measures how far the robot is turned and shifted from the nearest bar, and the tracks correct it",
+          "Find the crossing: a second depth camera looks straight down under the tool",
+          "Place the tool: a two-axis gantry moves it sideways and down over the crossing, so the base only has to be roughly in place",
+          "Move on: the robot drives along the bar and repeats",
+        ],
+        images: [
+          { src: "/images/projects/rebar-sequence.png", caption: "The planned sequence and the camera used at each step. In our tests, obstacle stopping ran separately." },
+        ],
+      },
+      {
+        heading: "Methods",
+        bullets: [
+          "Body: a custom aluminum chassis on two tracks, about 54 kg, carrying a commercial MAX TwinTier tying tool",
+          "Software: ROS 2 on an NVIDIA Jetson Orin NX, with a Teensy microcontroller running the gantry",
+          "Looking ahead: a third camera uses the SAM3 segmentation model, prompted with text, to map where the rebar continues and where it stops",
+          "Power: a small backup battery keeps the robot on while the main battery is swapped",
+        ],
+        images: [
+          { src: "/images/projects/rebar-align-before.png", caption: "Before lining up, the robot is turned 25.4 degrees from the grid." },
+          { src: "/images/projects/rebar-align-after.png", caption: "After lining up, it is 1.6 degrees off." },
+          { src: "/images/projects/rebar-camera.png", caption: "Rebar found by SAM3, outlined in yellow." },
+          { src: "/images/projects/rebar-map.png", caption: "The map from above. Red is rebar, green is a gap or the edge of the grid." },
+        ],
+      },
+      {
+        heading: "Results",
+        stats: [
+          { value: "20 of 20", label: "crossings where the tool was placed correctly, over five runs of four in a row" },
+          { value: "32 of 32", label: "trials lined up with the grid, starting up to 40 degrees off" },
+          { value: "19 of 20", label: "gantry-only runs placed the tool correctly" },
+          { value: "10 of 10", label: "stops at an obstacle or the edge of the grid, tested separately" },
+        ],
+        text: "The tool was not fired during these runs. They measure placement, with a one-second pause where each tie would happen. In a separate test, the robot pulled the tool's trigger 20 out of 20 times.",
+        charts: [
+          {
+            title: "Crossings per minute, compared with our target",
+            bars: [
+              { label: "Target", value: 2 },
+              { label: "Fastest run", value: 1.85 },
+              { label: "Average", value: 1.54 },
+              { label: "Slowest run", value: 1.31 },
+            ],
+            note: "Five runs of four crossings each. We tuned them for reliable placement, not speed.",
+          },
+        ],
+      },
+      {
+        heading: "Limitations",
+        bullets: [
+          "It has not yet tied wire during a run, and it is slower than a person with a handheld tying tool.",
+          "We tested one bar size (#5) and one grid spacing (6 inches), on one outdoor mat.",
+          "The 3D-printed treads stretched and the drive rails bent. We designed a stronger drivetrain for the sponsor's next version, but did not test it.",
+          "An operator holds two gamepad buttons the whole time as a safety measure.",
+        ],
+      },
+      {
+        heading: "Future work",
+        bullets: [
+          "Fire the tool during runs, then test longer lines",
+          "Shorten each step to pass two ties per minute",
+          "Stop for obstacles and grid edges during tying runs",
+          "Raise the body so it can drive over stacked rebar mats",
+        ],
+      },
+    ],
+  },
+  {
     title: "Forceps-Based Fine Manipulation",
     subtitle: "Planning for two simulated da Vinci surgical arms to thread three needle eyes.",
     year: "2026",
