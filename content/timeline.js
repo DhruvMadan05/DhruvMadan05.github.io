@@ -55,13 +55,18 @@ export const TIMELINE = [
   },
   {
     type: "work",
-    title: "Systems Integration Intern",
+    title: "System Integration Intern",
     org: "Johnson & Johnson MedTech",
     start: 2026,
-    startMonth: "June",
+    startMonth: "May",
     end: 2026,
     endMonth: "Aug",
     description: "",
+    details: [
+      "Built a full-stack calibration and characterization system (custom hardware, firmware, software) for a new sensor platform, reducing integration risk ahead of production.",
+      "Adapted a physics- and ML-based sensing algorithm to new hardware by developing custom signal filtering and preprocessing pipelines, validated through simulation and testing tools.",
+      "Delivered reusable automation and testing infrastructure across two engineering workstreams, accelerating iteration and de-risking integration for future development.",
+    ],
   },
   {
     type: "work",
@@ -70,13 +75,13 @@ export const TIMELINE = [
     start: 2025,
     end: 2026,
     startMonth: "May",
-    endMonth: "Feb",
+    endMonth: "Mar",
     description: "",
     details: [
       "Architected a PostgreSQL database to centralize experiment data, reducing data retrieval time by ~40% and eliminating 100+ fragmented local log files used previously.",
       "Built data-pipeline tools for uploading, parsing, and auto-generating performance reports, cutting manual analysis time by 60–70% and enabling same-day insights on robot experiments.",
       "Deployed backend services to AWS (EC2 & RDS), improving system uptime, scalability, & accessibility for engineers.",
-      "Engineered an integrated hardware–software interface for safety light curtains, ensured seamless robot integration and improved operator safety by ensuring 100% fail-safe detection during robot operation.",
+      "Engineered an integrated hardware–software interface for safety light curtains, ensured seamless robot integration, and improved operator safety by ensuring 100% fail-safe detection during robot operation.",
     ],
   },
   {
